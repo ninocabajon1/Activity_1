@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.0 
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: cabajon123
+      MYSQL_DATABASE: me
+      MYSQL_USER: cocoy123
+      MYSQL_PASSWORD: cabajon123
+    ports:
+    - "3306:3306"
+    volumes:
+    - mysql_data:/var/lib/mysql
+    networks:
+    - mynetwork
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: unless-stopped
+    environment:
+     PMA_HOST: mysql
+     PMA_USER: cocoy123
+     PMA_PASSWORD: cabajon123
+    ports:
+    - "8080:80"
+    depends_on:
+    - mysql
+    networks:
+    - mynetwork
+volumes:
+  mysql_data:
+networks:
+  mynetwork:
+    driver: bridge
